@@ -274,6 +274,7 @@ class Drawing {
         if (index >= static_cast<int>(state_.profiles[group_index_].size())) return true;
         const auto &value = state_.profiles[group_index_][index];
         const auto &entity = config_.entities[10 + group_index_];
+        if (value == state_.current[group_index_]) return true;
         // No local change to the chosen profile. Tessera's on_state supplies and reconciles the wish.
         const bool ok = tessera::wish(plain(entity), tessera::Wish::OPTION, plain(value));
         feedback_ = ok ? "sent" : "failed";
@@ -393,7 +394,7 @@ class Drawing {
     ui::set_color(status_, theme::INK);
     ui::set_fill(dot_, status_tone(state_), theme::MUTED);
     std::string note = error_text(plugin_, state_);
-    if (!feedback_.empty()) note = plugin_->text(feedback_.c_str());
+    if (!feedback_.empty() && state_.error_count <= 0) note = plugin_->text(feedback_.c_str());
     if (detail_ && page_ == 2 && state_.profiles[group_index_].empty()) note = plugin_->text("no_profiles");
     if (detail_ && page_ == 3 && state_.error_count > 0 && state_.errors.empty()) note = plugin_->text("details_missing");
     fit(note_, note, width_, line_, Font::BODY);

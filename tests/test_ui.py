@@ -158,6 +158,8 @@ class TouchTests(b.Bench):
         # HA reports the applied selection. No local label assignment is involved.
         self.states['select.demo_tuning_profile']['state'] = '3300 W'
         await update()
+        await self.click('3300 W')
+        assert len(self.actions) == 5, 'Selecting the current profile sent another command'
         # The group heading includes its value on small screens; find it by the displayed string.
         group = translations['power_profile']
         if (await self.point(group))[0] < 0:
