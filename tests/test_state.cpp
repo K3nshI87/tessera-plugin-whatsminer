@@ -51,6 +51,7 @@ int main() {
   auto options = entities["power_profile"]["attributes"]["options"].to<JsonArray>();
   options.add("not_selected"); options.add("3300 W"); options.add("3300 W");
   options.add("This profile label is too long and could be truncated on the wire");
+  options.add("123456789012345678901234567890123456789012345");  // 45 bytes: possibly UTF-8-truncated
   s.take(doc.as<JsonObjectConst>());
   assert(s.selects[0] && s.current[0] == "not_selected");
   assert(s.profiles[0].size() == 2 && s.profiles[0][1] == "3300 W");

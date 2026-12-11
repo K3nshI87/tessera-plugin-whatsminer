@@ -55,7 +55,8 @@ Ordinary entity-option attributes drop objects from lists. The main errors entit
 `fields` API; keep its Entity and the Errors option on the same miner. A mismatched main entity is ignored for errors.
 Without the main errors entity, the Errors option still supplies the count; it cannot supply structured descriptions.
 An explicit `error_count: 0` is needed to prove no errors when only entity options are configured.
-Potentially truncated profile names (48 UTF-8 bytes or more) are withheld to avoid sending a different HA option.
+Potentially truncated profile names (45 UTF-8 bytes or more) are withheld to avoid sending a different HA option.
+The 48-byte API limit can cut inside a four-byte character, so a four-byte margin is kept.
 Keep profile names short. A positive count with no received details says **Details not received**.
 
 ## Optional model pictures

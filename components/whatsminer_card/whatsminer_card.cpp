@@ -67,6 +67,7 @@ struct Key {
 
 struct State {
   Text values[4], status;
+  Text numbers[4], units[4];
   bool buttons[4]{};
   bool selects[2]{};
   Text current[2];
@@ -80,6 +81,8 @@ struct State {
       const char *s = e["state"] | "";
       std::string value = numeric(s) ? s : "-";
       const char *unit = e["attributes"]["unit_of_measurement"] | "";
+      numbers[i] = numeric(s) ? s : "-";
+      units[i] = numeric(s) ? unit : "";
       if (value != "-" && *unit) value += std::string(" ") + unit;
       values[i] = value.c_str();
       buttons[i] = button_available(entities[KEYS[6 + i]]["state"] | "") &&
@@ -133,8 +136,9 @@ struct State {
       profiles[i].clear();
       for (JsonVariantConst v : select["attributes"]["options"].as<JsonArrayConst>()) {
         const char *option = v | "";
-        // The wire truncates strings to 48 bytes: never send a potentially cut option.
-        if (!*option || std::strlen(option) >= 48 || profiles[i].size() >= 48) continue;
+        // A 48-byte cut can leave only 45 bytes when the next UTF-8 character is four bytes.
+        // Keep a full character's margin: never send a potentially cut HA option.
+        if (!*option || std::strlen(option) > 44 || profiles[i].size() >= 48) continue;
         const Text value(option);
         if (std::find(profiles[i].begin(), profiles[i].end(), value) == profiles[i].end())
           profiles[i].push_back(value);
@@ -225,8 +229,10 @@ class Drawing {
     dot_ = ui::block(parent, theme::TRACK);
     note_ = ui::label(parent, Font::BODY, theme::INK_SOFT);
     for (int i = 0; i < 4; ++i) {
-      labels_[i] = ui::label(parent, Font::BODY, theme::INK_SOFT);
-      values_[i] = ui::label(parent, Font::VALUE, theme::INK);
+      panels_[i] = ui::block(parent, theme::TRACK);
+      labels_[i] = ui::label(panels_[i], Font::BODY, theme::INK_SOFT);
+      values_[i] = ui::label(panels_[i], Font::VALUE, theme::INK);
+      units_[i] = ui::label(panels_[i], Font::BODY, theme::INK_SOFT);
       controls_[i].create(parent);
       if (detail_) tabs_[i].create(parent);
     }
@@ -293,7 +299,7 @@ class Drawing {
   static constexpr int ROWS = 6;
   void layout() {
     for (int i = 0; i < 4; ++i) {
-      visible(labels_[i], false); visible(values_[i], false); controls_[i].hide();
+      visible(panels_[i], false); controls_[i].hide();
     }
     visible(picture_, false);
     int y = 0;
@@ -363,7 +369,7 @@ class Drawing {
                            (width_ - gap_) / 2, kh);
       return;
     }
-    const int minimum_row = line_ * 2 + gap_;
+    const int minimum_row = line_ * 2 + gap_ * 3;
     const bool buttons = !detail_ && width_ >= ui::mm(62) && footer - y >= minimum_row * 2 + key_h_ + gap_ * 3;
     const int bottom = footer - gap_ - (buttons ? key_h_ + gap_ : 0);
     int available = bottom - y;
@@ -374,13 +380,20 @@ class Drawing {
     const int count = available >= minimum_row * 2 ? 4 : available >= minimum_row ? 2 : 0;
     const int cell_w = (width_ - gap_) / 2;
     const int row_h = count == 4 ? available / 2 : available;
-    metric_width_ = cell_w;
-    value_height_ = std::max(line_, row_h - line_ - gap_);
+    split_units_ = row_h >= 4 * line_ + 4 * gap_;
+    const int pad = split_units_ ? gap_ : std::max(1, ui::px(2));
+    metric_width_ = std::max(1, cell_w - 2 * pad);
+    value_height_ = std::max(line_, row_h - line_ - gap_ - 2 * pad - (split_units_ ? line_ + gap_ : 0));
     for (int i = 0; i < count; ++i) {
       const int x = (i % 2) * (cell_w + gap_), top = y + (i / 2) * row_h;
-      box(labels_[i], x, top, cell_w, line_);
-      box(values_[i], x, top + line_, cell_w, value_height_);
-      visible(labels_[i], true); visible(values_[i], true);
+      box(panels_[i], x, top, cell_w, row_h - gap_);
+      box(labels_[i], pad, pad, metric_width_, line_);
+      const int vh = split_units_ ? std::min(value_height_, ui::line_height(Font::DIGITS)) : value_height_;
+      const int vy = split_units_ ? line_ + gap_ + (value_height_ - vh) / 2 : line_ + pad;
+      box(values_[i], pad, vy, metric_width_, vh);
+      box(units_[i], pad, vy + vh + gap_, metric_width_, line_);
+      visible(units_[i], split_units_);
+      visible(panels_[i], true);
     }
     if (buttons) for (int i = 0; i < 4; ++i)
       controls_[i].place(i * ((width_ + gap_) / 4), footer - key_h_ - gap_,
@@ -402,9 +415,19 @@ class Drawing {
     for (int i = 0; i < 4; ++i) {
       fit(labels_[i], plugin_->text(KEYS[i]), metric_width_, line_, Font::BODY);
       ui::set_color(labels_[i], theme::INK_SOFT);
-      fit(values_[i], state_.values[i].empty() ? "-" : plain(state_.values[i]),
-          metric_width_, value_height_);
+      ui::set_fill(panels_[i], Tone::NORMAL, theme::TRACK);
+      const std::string number = state_.numbers[i].empty() ? "-" : plain(state_.numbers[i]);
+      if (split_units_ && ui::covers(number, Font::DIGITS) && ui::text_width(number, Font::DIGITS) <= metric_width_ &&
+          ui::line_height(Font::DIGITS) <= value_height_) {
+        ui::set_font(values_[i], Font::DIGITS);
+        ui::set_text(values_[i], number);
+      } else {
+        fit(values_[i], split_units_ ? number : state_.values[i].empty() ? "-" : plain(state_.values[i]),
+            metric_width_, std::min(value_height_, split_units_ ? ui::line_height(Font::DIGITS) : value_height_));
+      }
       ui::set_color(values_[i], theme::INK);
+      ui::set_text(units_[i], plain(state_.units[i]));
+      ui::set_color(units_[i], theme::INK_SOFT);
       controls_[i].paint(plugin_->text(KEYS[6 + i]), state_.buttons[i] && !config_.entities[6 + i].empty(), i == 0);
       if (detail_) tabs_[i].paint(plugin_->text(i == 0 ? "overview" : i == 1 ? "controls" : i == 2 ? "profiles" : "errors"), true, page_ == i);
     }
@@ -447,9 +470,9 @@ class Drawing {
   int width_ = 0, height_ = 0, gap_ = 0, line_ = 0, key_h_ = 0;
   int metric_width_ = 1, value_height_ = 1;
   int page_ = 0, group_index_ = 0, offset_ = 0, capacity_ = 1;
-  bool detail_ = false, current_shown_ = false;
+  bool detail_ = false, current_shown_ = false, split_units_ = false;
   lv_obj_t *title_{}, *status_{}, *dot_{}, *note_{}, *picture_{}, *current_{};
-  lv_obj_t *labels_[4]{}, *values_[4]{}, *error_rows_[ROWS]{};
+  lv_obj_t *panels_[4]{}, *labels_[4]{}, *values_[4]{}, *units_[4]{}, *error_rows_[ROWS]{};
   Key controls_[4], tabs_[4], group_, prev_, next_, rows_[ROWS];
 };
 
