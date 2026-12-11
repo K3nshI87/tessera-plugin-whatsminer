@@ -43,6 +43,15 @@ int main() {
   doc["attributes"]["e0_reason"] = "Fan speed";
   s.take(doc.as<JsonObjectConst>(), true);
   assert(s.error_count == 1 && s.errors.size() == 1 && s.errors[0] == "110: Fan speed");
+  // The mapped main part can exceed its wire share; the independent count remains useful.
+  doc["wait"] = "too_large";
+  entities["errors"]["state"] = "7";
+  entities["errors"]["attributes"]["error_count"] = 7;
+  entities["errors"]["attributes"].remove("errors");
+  s.take(doc.as<JsonObjectConst>(), true);
+  assert(s.error_count == 7 && s.errors.empty());
+  doc.remove("wait");
+  entities["errors"]["state"] = "unknown";
   // An unrelated main entity's fields must not be used by the option-only path.
   s.take(doc.as<JsonObjectConst>(), false);
   assert(s.error_count == -1 && s.errors.empty());

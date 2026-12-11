@@ -89,7 +89,9 @@ struct State {
                    (entities[KEYS[6 + i]]["wait"] | "")[0] == '\0';
     }
     status = entities["status"]["state"] | "unknown";
-    JsonObjectConst e = primary_errors ? data : entities["errors"].as<JsonObjectConst>();
+    const bool primary_available = primary_errors && known(data["state"] | "") &&
+                                   (data["wait"] | "")[0] == '\0';
+    JsonObjectConst e = primary_available ? data : entities["errors"].as<JsonObjectConst>();
     errors.clear();
     int count = -1;
     bool empty = false;
@@ -114,7 +116,7 @@ struct State {
       }
       // Entity options cannot map fields or carry lists of objects. The tile's main
       // errors entity maps the first four details into scalar fields in the manifest.
-      if (primary_errors && errors.empty()) for (int i = 0; i < 4; ++i) {
+      if (primary_available && errors.empty()) for (int i = 0; i < 4; ++i) {
         std::string line;
         for (const char *part : {"code", "reason", "timestamp"}) {
           const std::string key = "e" + std::to_string(i) + "_" + part;
