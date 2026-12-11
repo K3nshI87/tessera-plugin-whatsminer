@@ -1,0 +1,235 @@
+{
+  "plugin": "whatsminer_card",
+  "version": "0.1.0",
+  "implementation_commit": "2b11481edc684b3ea8e1bd1ffed77bcd4aa95ba2",
+  "core_commit": "395a0c9",
+  "tools_commit": "7bcf3fb",
+  "screens": [
+    {
+      "key": "cyd",
+      "width": 320,
+      "height": 240,
+      "dpi": 143
+    },
+    {
+      "key": "guition",
+      "width": 480,
+      "height": 480,
+      "dpi": 170
+    },
+    {
+      "key": "waveshare43-portrait",
+      "width": 480,
+      "height": 800,
+      "dpi": 217
+    },
+    {
+      "key": "jc8012p4a1",
+      "width": 1280,
+      "height": 800,
+      "dpi": 149
+    }
+  ],
+  "warnings": 0,
+  "errors": 0,
+  "info": [
+    {
+      "level": "info",
+      "screen": "cyd",
+      "where": "Workshop 4x4",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "cyd",
+      "where": "Tuning 1x1",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "cyd",
+      "where": "Tuning 2x2",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "cyd",
+      "where": "Tuning full",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "cyd",
+      "where": "Missing 1x1",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "cyd",
+      "where": "Missing 2x2",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "cyd",
+      "where": "Missing full",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "guition",
+      "where": "Workshop 4x4",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "guition",
+      "where": "Tuning 1x1",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "guition",
+      "where": "Tuning 2x2",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "guition",
+      "where": "Tuning full",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "guition",
+      "where": "Missing 1x1",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "guition",
+      "where": "Missing 2x2",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "guition",
+      "where": "Missing full",
+      "text": "not on a 2 x 3 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Workshop 2x1",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Workshop 2x2",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Workshop 4x4",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Offline 2x2",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Errors 2x2",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Tuning 2x2",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Missing 2x2",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Tuning full",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Missing 1x1",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "waveshare43-portrait",
+      "where": "Missing full",
+      "text": "not on a 1 x 4 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "jc8012p4a1",
+      "where": "Tuning 1x1",
+      "text": "not on a 5 x 5 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "jc8012p4a1",
+      "where": "Tuning 2x2",
+      "text": "not on a 5 x 5 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "jc8012p4a1",
+      "where": "Tuning full",
+      "text": "not on a 5 x 5 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "jc8012p4a1",
+      "where": "Missing 1x1",
+      "text": "not on a 5 x 5 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "jc8012p4a1",
+      "where": "Missing 2x2",
+      "text": "not on a 5 x 5 grid: it does not take that size there, or the pages are full"
+    },
+    {
+      "level": "info",
+      "screen": "jc8012p4a1",
+      "where": "Missing full",
+      "text": "not on a 5 x 5 grid: it does not take that size there, or the pages are full"
+    }
+  ],
+  "captured_mock_actions": {
+    "en-light": [
+      "button.press {'entity_id': 'button.demo_start_mining'}",
+      "button.press {'entity_id': 'button.demo_stop_mining'}",
+      "button.press {'entity_id': 'button.demo_clear_errors'}",
+      "button.press {'entity_id': 'button.demo_reboot'}",
+      "select.select_option {'entity_id': 'select.demo_tuning_profile', 'option': '3300 W'}",
+      "select.select_option {'entity_id': 'select.demo_hashrate_profile', 'option': '120 TH/s'}"
+    ],
+    "ru-dark": [
+      "button.press {'entity_id': 'button.demo_start_mining'}",
+      "button.press {'entity_id': 'button.demo_stop_mining'}",
+      "button.press {'entity_id': 'button.demo_clear_errors'}",
+      "button.press {'entity_id': 'button.demo_reboot'}",
+      "select.select_option {'entity_id': 'select.demo_tuning_profile', 'option': '3300 W'}",
+      "select.select_option {'entity_id': 'select.demo_hashrate_profile', 'option': '120 TH/s'}"
+    ]
+  }
+}
