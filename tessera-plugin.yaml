@@ -1,64 +1,199 @@
-# Custom card: a tile put together from values, bars and lines of text that a Home Assistant template sensor describes.
-# The templates live in Home Assistant (a template sensor whose attribute `elements` lists the card's parts); the screen
-# draws them with its own fonts and colours. Every field is explained in docs/MANIFEST.md of tessera-plugins.
-id: custom_card
-version: 0.9.1
-api: "0.26"
+id: whatsminer_card
+version: 0.1.0
+api: '0.31'
 icon: gauge
-maintainer: StofLE
+maintainer: K3nshI87
 license: MIT
 stage: beta
-topics: [home]
+topics:
+- tech
+- energy
 requires:
   esphome: 2026.6.2
 boards: any
-flash_kb: 12
-
+flash_kb: 24
+permissions:
+  home_assistant_actions:
+  - button.press
+  - select.select_option
 tiles:
-  - id: card
-    name: tile_name
-    icon: gauge
-    # Up to 4 x 4, and the whole page (plugin API 0.25).
-    sizes: { min: 1x1, max: 4x4, full: true }
-    # Eight parts of up to five labels, three blocks and an arc each (two rows of four values), the tile's name and a
-    # line for what is missing.
-    memory: 7200
-    # A place for a picture per part (plugin API 0.10): an image part shows a picture of Home Assistant's own where a
-    # value would stand, such as a number a template drew larger than the screen's largest digits.
-    pictures: 8
-    domains: [sensor]
-    # `elements` is the card; a sensor without it shows its own state and unit.
-    attributes: [elements, unit_of_measurement]
-    # The inspector offers the sensors that describe a card, not every sensor in the house (API 0.5).
-    has_attributes: [elements]
-    example: tile_example
-    preview: { title: "{name}", value: "{state}" }
-    # The name over the parts, and the values in the colours of their parts (only their marks when off). Both keep
-    # today's look by default (Schumey, pull request #2). How many values stand in a row: the layout chooses, or all in
-    # one row, or two to a row (four values on a wide tile as one row of four or two rows of two).
-    options:
-      - { id: show_name, kind: toggle, label: show_name, hint: show_name_hint, default: true }
-      - { id: coloured_values, kind: toggle, label: coloured_values, hint: coloured_values_hint, default: false }
-      - id: per_row
-        kind: choice
-        label: per_row
-        hint: per_row_hint
-        default: auto
-        choices:
-          - { value: auto, label: per_row_auto }
-          - { value: all, label: per_row_all }
-          - { value: two, label: per_row_two }
-      # The simple mode (plugin API 0.15): sensors chosen here, each a value with its unit, name and icon, for a card
-      # without a template. A tile whose own sensor has `elements` shows its template and leaves them out.
-      - { id: value_1, kind: entity, domains: [sensor], attributes: [unit_of_measurement, device_class, icon], label: value_1, hint: values_hint }
-      - { id: value_2, kind: entity, domains: [sensor], attributes: [unit_of_measurement, device_class, icon], label: value_2 }
-      - { id: value_3, kind: entity, domains: [sensor], attributes: [unit_of_measurement, device_class, icon], label: value_3 }
-      - { id: value_4, kind: entity, domains: [sensor], attributes: [unit_of_measurement, device_class, icon], label: value_4 }
-      - { id: value_5, kind: entity, domains: [sensor], attributes: [unit_of_measurement, device_class, icon], label: value_5 }
-      - { id: value_6, kind: entity, domains: [sensor], attributes: [unit_of_measurement, device_class, icon], label: value_6 }
-      - { id: traffic_lights, kind: toggle, label: traffic_lights, hint: traffic_lights_hint, default: false }
-
-# A tap on the tile opens its parts large over the page, with their labels, and the pictures of its images (plugin
-# API 0.13: pictures on a card, as on the tile).
+- id: card
+  name: tile_name
+  icon: gauge
+  sizes:
+    min: 1x1
+    max: 4x4
+    full: true
+  memory: 6400
+  pictures: 1
+  domains:
+  - sensor
+  from_device: true
+  example: tile_example
+  options:
+  - id: miner_name
+    kind: text
+    label: miner_name
+  - id: model
+    kind: choice
+    label: model
+    default: m50s
+    choices:
+    - value: m50s
+      label: m50s
+    - value: m30spp
+      label: m30spp
+    - value: m30sp
+      label: m30sp
+    - value: m61
+      label: m61
+    - value: other
+      label: other
+  - id: hashrate
+    kind: entity
+    domains:
+    - sensor
+    label: hashrate
+    matches:
+    - hashrate
+    attributes:
+    - unit_of_measurement
+  - id: power
+    kind: entity
+    domains:
+    - sensor
+    label: power
+    matches:
+    - power
+    attributes:
+    - unit_of_measurement
+  - id: temp_min
+    kind: entity
+    domains:
+    - sensor
+    label: temp_min
+    matches:
+    - average_minimum_chip_temperature
+    attributes:
+    - unit_of_measurement
+  - id: temp_max
+    kind: entity
+    domains:
+    - sensor
+    label: temp_max
+    matches:
+    - average_maximum_chip_temperature
+    attributes:
+    - unit_of_measurement
+  - id: status
+    kind: entity
+    domains:
+    - sensor
+    label: status
+    matches:
+    - miner_status
+  - id: errors
+    kind: entity
+    domains:
+    - sensor
+    label: errors
+    matches:
+    - miner_errors
+    attributes:
+    - error_count
+  - id: start
+    kind: entity
+    domains:
+    - button
+    label: start
+    matches:
+    - start_mining
+  - id: stop
+    kind: entity
+    domains:
+    - button
+    label: stop
+    matches:
+    - stop_mining
+  - id: clear
+    kind: entity
+    domains:
+    - button
+    label: clear
+    matches:
+    - clear_errors
+  - id: reboot
+    kind: entity
+    domains:
+    - button
+    label: reboot
+    matches:
+    - reboot
+  - id: power_profile
+    kind: entity
+    domains:
+    - select
+    label: power_profile
+    matches:
+    - tuning_profile
+    attributes:
+    - options
+  - id: hashrate_profile
+    kind: entity
+    domains:
+    - select
+    label: hashrate_profile
+    matches:
+    - hashrate_profile
+    attributes:
+    - options
+  - id: show_image
+    kind: toggle
+    label: show_image
+    hint: image_hint
+    default: false
+  attributes:
+  - error_count
+  has_attributes:
+  - errors
+  fields:
+    e0_code:
+      path: errors[0].code
+      as: text
+    e0_reason:
+      path: errors[0].reason
+      as: text
+    e0_timestamp:
+      path: errors[0].timestamp
+      as: text
+    e1_code:
+      path: errors[1].code
+      as: text
+    e1_reason:
+      path: errors[1].reason
+      as: text
+    e1_timestamp:
+      path: errors[1].timestamp
+      as: text
+    e2_code:
+      path: errors[2].code
+      as: text
+    e2_reason:
+      path: errors[2].reason
+      as: text
+    e2_timestamp:
+      path: errors[2].timestamp
+      as: text
+    e3_code:
+      path: errors[3].code
+      as: text
+    e3_reason:
+      path: errors[3].reason
+      as: text
+    e3_timestamp:
+      path: errors[3].timestamp
+      as: text
 cards:
-  - { id: detail, name: card_name, pictures: 8 }
+- id: detail
+  name: card_name
+  pictures: 1

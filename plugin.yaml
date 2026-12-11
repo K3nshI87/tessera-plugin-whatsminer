@@ -1,3 +1,1 @@
-# What a screen gets when it takes this plugin. Tessera includes this file from the screen's <name>.plugins.yaml and
-# adds this plugin's components/ folder as an ESPHome external component.
-custom_card:
+whatsminer_card:

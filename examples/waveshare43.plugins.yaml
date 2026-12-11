@@ -1,0 +1,12 @@
+# Example only: Tessera normally generates this file for you.
+# Save beside your existing screen YAML in Home Assistant's esphome directory.
+# Copy this repository to /config/tessera-plugins/whatsminer_card first.
+# Include with: packages: { tessera_plugins: !include waveshare43.plugins.yaml }
+# Keep the existing screen's display package, Wi-Fi, API and OTA configuration.
+packages:
+  whatsminer_card: !include ../tessera-plugins/whatsminer_card/plugin.yaml
+external_components:
+  - source:
+      type: local
+      path: ../tessera-plugins/whatsminer_card/components
+    components: [whatsminer_card]
